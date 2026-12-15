@@ -3,13 +3,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faLocationDot,
-  faPhone,
   faEnvelope,
   faArrowRight,
   faShieldHalved,
   faHeart,
-  faGraduationCap,
 } from "@fortawesome/free-solid-svg-icons";
 import {
   faWhatsapp,
@@ -26,13 +23,13 @@ export default function Footer() {
           {/* Col 1: Brand & Institutional Identity (5 cols) */}
           <div className="lg:col-span-5 flex flex-col items-start gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-xl bg-white border border-slate-700/80 flex items-center justify-center shadow-md ring-4 ring-white/10 shrink-0 overflow-hidden p-1">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center shrink-0">
                 <Image
                   src="/images/logo.png"
                   alt="Logo PPMH Nganjuk"
-                  width={48}
-                  height={48}
-                  className="w-full h-full object-contain"
+                  width={64}
+                  height={64}
+                  className="w-full h-full object-contain drop-shadow-[0_2px_8px_rgba(255,255,255,0.18)]"
                 />
               </div>
               <div>
@@ -46,7 +43,7 @@ export default function Footer() {
             </div>
 
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md mt-1">
-              Lembaga pendidikan Islam salafiyah Ahlussunnah wal Jama&apos;ah di lereng Gunung Wilis, Cerme, Pace, Nganjuk sejak tahun 1858. Memadukan sanad keilmuan kutubut turats, pendidikan madrasah diniyah, dan pembentukan adab karimah.
+              Lembaga pendidikan Islam salafiyah dengan haluan Ahlussunnah wal Jama&apos;ah yang beralamatkan di Ds. Cerme, Kec. Pace, Kab. Nganjuk, Prov. Jawa Timur. Kode Pos 64472.
             </p>
 
             <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
@@ -86,7 +83,11 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <FontAwesomeIcon icon={faArrowRight} className="w-3 h-3 text-secondary-fixed shrink-0" />
-                <span>Majelis Taklim Al-Hikam & Husnul Wathon</span>
+                <span>Majelis Taklim Al-Hikam</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <FontAwesomeIcon icon={faArrowRight} className="w-3 h-3 text-secondary-fixed shrink-0" />
+                <span>Majelis Taklim Husnul Wathon</span>
               </li>
             </ul>
           </div>
@@ -143,12 +144,6 @@ export default function Footer() {
               Kontak Kami
             </h4>
             <div className="space-y-3 text-xs text-slate-300 mt-1">
-              <div className="flex items-start gap-2.5">
-                <FontAwesomeIcon icon={faLocationDot} className="w-3.5 h-3.5 text-secondary-fixed shrink-0 mt-0.5" />
-                <span className="leading-relaxed">
-                  Dsn. Ngaglik, Cerme Barat, RT 03/RW 05, Pace, Nganjuk 64472
-                </span>
-              </div>
               <div className="flex items-center gap-2.5">
                 <FontAwesomeIcon icon={faWhatsapp} className="w-3.5 h-3.5 text-secondary-fixed shrink-0" />
                 <a
