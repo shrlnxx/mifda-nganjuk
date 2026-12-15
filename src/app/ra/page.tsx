@@ -29,7 +29,7 @@ import PsbBiayaTable from "@/components/pendaftaran/PsbBiayaTable";
 export const metadata: Metadata = {
   title: "RA Plus Miftahul Huda | Raudhatul Athfal & TK Islam Cerme Pace Nganjuk",
   description:
-    "Raudhatul Athfal (TK Islam) Plus Miftahul Huda Cerme, Pace, Nganjuk. Pendidikan anak usia dini berbasis adab Qur'ani, tahfidz juz 'amma balita, dan bermain bermakna di lingkungan pesantren asri.",
+    "Raudhatul Athfal (TK Islam) Plus Miftahul Huda Cerme, Pace, Nganjuk. Pendidikan anak usia dini berbasis adab Qur'ani, pengenalan iqra' tilawati, dan bermain bermakna di lingkungan pesantren asri.",
   keywords: [
     "RA Miftahul Huda Nganjuk",
     "Raudhatul Athfal Nganjuk",
@@ -45,8 +45,8 @@ const PROGRAM_PILLARS = [
     icon: faBookOpen,
     color: "from-blue-500 to-indigo-600",
     bgLight: "bg-blue-50 text-blue-700 border-blue-200",
-    title: "Tahfidz Cilik & Juz 'Amma",
-    desc: "Metode talaqqi yang menyenangkan untuk melatih kelancaran hafalan surat-surat pendek, doa harian, dan hadits adab tanpa beban pada anak.",
+    title: "Pembiasaan Qur'ani & Doa Harian",
+    desc: "Metode pembelajaran yang menyenangkan untuk mengenalkan huruf hijaiyah, iqra' tilawati, doa harian, dan adab islami tanpa beban pada anak.",
   },
   {
     icon: faHeart,
@@ -93,7 +93,7 @@ const KELAS_JENJANG = [
     points: [
       "Sosialisasi bersahabat dan empati dengan teman sebaya",
       "Kemandirian toilet training dan merapikan perlengkapan pribadi",
-      "Mengenal huruf hijaiyah tunggal & hafalan surat An-Nas s/d Al-Fil",
+      "Mengenal huruf hijaiyah tunggal & pengenalan bacaan surat pendek harian",
       "Doa-doa harian (makan, tidur, keluar rumah, kedua orang tua)",
       "Stimulasi sensori motorik dan eksplorasi bahan alam",
     ],
@@ -105,7 +105,7 @@ const KELAS_JENJANG = [
     points: [
       "Kesiapan pra-literasi: membaca suku kata dan menulis huruf rapi",
       "Kesiapan numerasi: konsep hitung dasar, penjumlahan benda, pola visual",
-      "Tahfidz tartil Juz 'Amma surat pendek hingga Ad-Dhuha",
+      "Pembiasaan membaca iqra' tilawati dan bacaan surat pendek sholat",
       "Praktik gerakan dan bacaan sholat fardhu secara mandiri",
       "Kemampuan berkomunikasi santun dan memecahkan masalah sederhana",
     ],
@@ -169,7 +169,7 @@ export default function RaPage() {
             </h1>
 
             <p className="text-base lg:text-lg text-slate-600 max-w-2xl leading-relaxed">
-              Lembaga pendidikan prasekolah Islam di bawah naungan Yayasan Pondok Pesantren Miftahul Huda Cerme, Pace, Nganjuk. Memadukan kurikulum Merdeka PAUD Kemenag dengan penanaman adab Qur&apos;ani, tahfidz Juz &apos;Amma cilik, dan metode belajar bermain yang menyenangkan (*fun play-based learning*).
+              Lembaga pendidikan prasekolah Islam di bawah naungan Yayasan Pondok Pesantren Miftahul Huda Cerme, Pace, Nganjuk. Memadukan kurikulum Merdeka PAUD Kemenag dengan penanaman adab Qur&apos;ani, pengenalan iqra&apos; tilawati, dan metode belajar bermain yang menyenangkan (*fun play-based learning*).
             </p>
 
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 w-full sm:w-auto">

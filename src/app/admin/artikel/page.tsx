@@ -42,7 +42,7 @@ const PRESET_ARTICLE_IMAGES = [
 ];
 
 const KATEGORI_OPTIONS = [
-  "Wisuda & Tahfidz",
+  "Haflah & Wisuda",
   "Prestasi Sains",
   "Bakti Sosial",
   "Kajian Turats",
@@ -509,7 +509,7 @@ export default function AdminArtikelPage() {
                     required
                     value={formPenulis}
                     onChange={(e) => setFormPenulis(e.target.value)}
-                    placeholder="Contoh: Redaksi PPMH / Biro Tahfidz"
+                    placeholder="Contoh: Redaksi PPMH / Panitia PSB"
                     className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>

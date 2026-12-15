@@ -1,4 +1,4 @@
-export type JenjangPendidikan = "mts" | "ma" | "tahfidz" | "ra";
+export type JenjangPendidikan = "pondok" | "mts" | "madin" | "ma" | "ra";
 
 export type StatusPendaftar =
   | "pending"

@@ -6,7 +6,7 @@ export interface PendaftarItem {
   jenis_kelamin: "L" | "P";
   tempat_lahir?: string;
   tanggal_lahir?: string;
-  jenjang: "mts" | "ma" | "tahfidz" | "ra" | "pondok" | "madin" | string;
+  jenjang: "pondok" | "mts" | "madin" | "ma" | "ra" | string;
   jenjangLabel: string;
   asal_sekolah: string;
   nama_wali: string;
@@ -24,12 +24,11 @@ export interface PendaftarItem {
 }
 
 export const JENJANG_LABELS: Record<string, string> = {
+  pondok: "Pondok Pesantren (Salafiyah)",
   mts: "Madrasah Diniyah Salafiyah",
-  tahfidz: "Tahfidzul Qur'an 30 Juz",
+  madin: "Madrasah Diniyah (Madin) & TPQ",
   ma: "Madrasah Aliyah Plus Sains",
   ra: "RA Plus Miftahul Huda",
-  pondok: "Pondok Pesantren (Salafiyah)",
-  madin: "Madrasah Diniyah (Madin) & TPQ",
 };
 
 export const INITIAL_PENDAFTAR_DATA: PendaftarItem[] = [
@@ -59,8 +58,8 @@ export const INITIAL_PENDAFTAR_DATA: PendaftarItem[] = [
     nama_lengkap: "Aisyah Nur Rahmah",
     nik: "3518055507100003",
     jenis_kelamin: "P",
-    jenjang: "tahfidz",
-    jenjangLabel: "Tahfidzul Qur'an 30 Juz",
+    jenjang: "pondok",
+    jenjangLabel: "Pondok Pesantren (Salafiyah)",
     asal_sekolah: "MTs Negeri Nganjuk",
     nama_wali: "Hj. Siti Aminah (Ibu)",
     hubungan_wali: "Ibu Kandung",
@@ -119,8 +118,8 @@ export const INITIAL_PENDAFTAR_DATA: PendaftarItem[] = [
     nama_lengkap: "Bilal Habibi Ramadhan",
     nik: "3518052011090005",
     jenis_kelamin: "L",
-    jenjang: "tahfidz",
-    jenjangLabel: "Tahfidzul Qur'an 30 Juz",
+    jenjang: "madin",
+    jenjangLabel: "Madrasah Diniyah (Madin) & TPQ",
     asal_sekolah: "SDN 2 Pace",
     nama_wali: "Bpk. Hasan Bisri (Ayah)",
     hubungan_wali: "Ayah Kandung",

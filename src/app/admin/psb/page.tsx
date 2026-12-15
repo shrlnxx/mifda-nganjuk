@@ -469,7 +469,7 @@ export default function AdminPsbPage() {
                 rows={3}
                 value={settings.catatanGelombang}
                 onChange={(e) => setSettings({ ...settings, catatanGelombang: e.target.value })}
-                placeholder="Misal: Prioritas penempatan asrama dan beasiswa tahfidz..."
+                placeholder="Misal: Prioritas penempatan asrama dan keringanan biaya masuk..."
                 className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-primary resize-none"
               />
             </div>

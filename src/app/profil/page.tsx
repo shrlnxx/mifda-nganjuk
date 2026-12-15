@@ -267,7 +267,7 @@ export default function ProfilPage() {
                   </p>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Pengasuh Pondok Pesantren Miftahul Huda Nganjuk. Beliau memimpin progresivitas pesantren dengan membuka unit madrasah, tahfidz, dan pendidikan anak usia dini tanpa melepaskan kesalafan turats leluhur.
+                  Pengasuh Pondok Pesantren Miftahul Huda Nganjuk. Beliau memimpin progresivitas pesantren dengan membuka unit madrasah diniyah, TPQ, dan pendidikan anak usia dini tanpa melepaskan kesalafan turats leluhur.
                 </p>
               </div>
             </div>
@@ -295,7 +295,7 @@ export default function ProfilPage() {
                   </p>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Mendampingi kepengasuhan santri putri, pembinaan tilawah dan tahfidzul qur’an santriwati, serta bimbingan akhlakul karimah keputrian di lingkungan ma&apos;had.
+                  Mendampingi kepengasuhan santri putri, pembinaan pengajian kitab dan tartil Al-Qur&apos;an santriwati, serta bimbingan akhlakul karimah keputrian di lingkungan ma&apos;had.
                 </p>
               </div>
             </div>
@@ -393,7 +393,7 @@ export default function ProfilPage() {
               href="/galeri"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-surface-container-lowest text-primary font-bold text-sm shadow-xs hover:bg-surface-container transition-all"
             >
-              <span>Jelajahi Galeri Kampus</span>
+              <span>Jelajahi Galeri Pesantren</span>
               <FontAwesomeIcon icon={faArrowRight} className="w-3.5 h-3.5" />
             </Link>
             <Link

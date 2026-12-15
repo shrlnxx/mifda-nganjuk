@@ -75,7 +75,6 @@ function SuksesContent() {
   const jenjangLabels: Record<string, string> = {
     pondok: "Pondok Pesantren (Santri Mukim & Asrama Salafiyah)",
     mts: "Madrasah Diniyah Salafiyah (Pengajian Kitab Kuning)",
-    tahfidz: "Tahfidzul Qur'an Intensif 30 Juz Bersanad",
     madin: "Madin & TPQ (Non-Asrama)",
     ma: "Madrasah Aliyah (MA) Plus Keterampilan & Sains",
     ra: "RA Plus Miftahul Huda (Pendidikan Anak Usia Dini)",

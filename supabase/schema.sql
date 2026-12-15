@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS public.pendaftar (
     jenis_kelamin CHAR(1) NOT NULL CHECK (jenis_kelamin IN ('L', 'P')),
     tempat_lahir TEXT NOT NULL,
     tanggal_lahir DATE NOT NULL,
-    jenjang TEXT NOT NULL, -- 'mts', 'ma', 'tahfidz', 'ra'
+    jenjang TEXT NOT NULL, -- 'pondok', 'mts', 'madin', 'ma', 'ra'
     asal_sekolah TEXT NOT NULL,
     wa_santri TEXT,
     

@@ -103,7 +103,7 @@ export default function Navbar() {
                   Ponpes Miftahul Huda
                 </span>
                 <span className="text-[9.5px] sm:text-[10.5px] md:text-[11px] font-semibold text-slate-500 uppercase tracking-wider truncate">
-                  Cerme • Pace • Nganjuk
+                  Cerme • Pace • Nganjuk • Jawa Timur
                 </span>
               </div>
             </Link>
@@ -120,8 +120,8 @@ export default function Navbar() {
                     key={link.href}
                     href={link.href}
                     className={`relative py-1.5 transition-colors ${active
-                        ? "text-primary font-bold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary after:rounded-full"
-                        : "hover:text-primary"
+                      ? "text-primary font-bold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary after:rounded-full"
+                      : "hover:text-primary"
                       }`}
                   >
                     {link.name}
@@ -156,8 +156,8 @@ export default function Navbar() {
                 type="button"
                 onClick={() => setIsOpen(!isOpen)}
                 className={`md:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center border transition-all cursor-pointer ${isOpen
-                    ? "bg-slate-100 border-slate-300 text-slate-900"
-                    : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                  ? "bg-slate-100 border-slate-300 text-slate-900"
+                  : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
                   }`}
                 aria-label={isOpen ? "Tutup Menu" : "Buka Menu"}
                 aria-expanded={isOpen}
@@ -215,8 +215,8 @@ export default function Navbar() {
                     href={link.href}
                     onClick={() => setIsOpen(false)}
                     className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${active
-                        ? "bg-primary-fixed/40 text-primary font-bold"
-                        : "text-slate-700 hover:bg-slate-50 hover:text-primary"
+                      ? "bg-primary-fixed/40 text-primary font-bold"
+                      : "text-slate-700 hover:bg-slate-50 hover:text-primary"
                       }`}
                   >
                     <div className="flex items-center gap-3">

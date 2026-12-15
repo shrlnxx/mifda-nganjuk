@@ -541,8 +541,9 @@ export default function PendaftarPage() {
               className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
             >
               <option value="all">Semua Program Jenjang</option>
+              <option value="pondok">Pondok Pesantren (Salafiyah)</option>
               <option value="mts">Madrasah Diniyah Salafiyah</option>
-              <option value="tahfidz">Tahfidzul Qur&apos;an 30 Juz</option>
+              <option value="madin">Madin &amp; TPQ</option>
               <option value="ma">MA Plus Keterampilan</option>
               <option value="ra">RA Plus Miftahul Huda</option>
             </select>

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://miftahulhudanganjuk.sch.id"
   ),
-  title: "Pondok Pesantren Miftahul Huda Nganjuk | Salafiyah, Tahfidz & Modern",
+  title: "Pondok Pesantren Miftahul Huda Nganjuk | Salafiyah, Formal",
   description:
     "Website Resmi Pondok Pesantren Miftahul Huda, Cerme, Pace, Nganjuk Jawa Timur. Berdiri sejak 1858, membina santri mandiri, berakhlak mulia, dan berwawasan global.",
   keywords: [
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     "Ponpes Mifda",
     "Pesantren Nganjuk",
     "Pendaftaran Santri Baru Nganjuk",
-    "Tahfidz Quran Nganjuk",
+    "Pondok Pesantren Salafiyah Nganjuk",
     "Pondok Cerme Pace",
   ],
   authors: [{ name: "Pondok Pesantren Miftahul Huda" }],

@@ -46,7 +46,7 @@ export default function Footer() {
             </div>
 
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md mt-1">
-              Lembaga pendidikan Islam salafiyah Ahlussunnah wal Jama&apos;ah di lereng Gunung Wilis, Cerme, Pace, Nganjuk sejak tahun 1858. Memadukan sanad keilmuan kutubut turats, tahfidzul qur&apos;an, dan pembentukan adab karimah.
+              Lembaga pendidikan Islam salafiyah Ahlussunnah wal Jama&apos;ah di lereng Gunung Wilis, Cerme, Pace, Nganjuk sejak tahun 1858. Memadukan sanad keilmuan kutubut turats, pendidikan madrasah diniyah, dan pembentukan adab karimah.
             </p>
 
             <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
@@ -68,7 +68,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-300 mt-1">
               <li className="flex items-center gap-2">
                 <FontAwesomeIcon icon={faArrowRight} className="w-3 h-3 text-secondary-fixed shrink-0" />
-                <span>Pondok Pesantren Salaf & Tahfidz</span>
+                <span>Pondok Pesantren Salafiyah</span>
               </li>
               <li className="flex items-center gap-2">
                 <FontAwesomeIcon icon={faArrowRight} className="w-3 h-3 text-secondary-fixed shrink-0" />

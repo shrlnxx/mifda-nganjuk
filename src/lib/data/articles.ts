@@ -54,23 +54,23 @@ export const AGENDAS: AgendaData[] = [
 export const ARTICLES: ArticleData[] = [
   {
     id: "1",
-    judul: "Haflah Akhirus Sanah & Wisuda Tahfidz Al-Qur'an 30 Juz Angkatan Ke-18",
-    slug: "haflah-akhirus-sanah-wisuda-tahfidz-30-juz",
+    judul: "Haflah Akhirus Sanah & Wisuda Santri Madin, TPQ, dan Khataman Kitab Angkatan Ke-18",
+    slug: "haflah-akhirus-sanah-wisuda-santri-angkatan-18",
     ringkasan:
-      "Sebanyak 64 santri putra dan putri menuntaskan hafalan mutqin serta pengujian sanad jazariyyah di hadapan Dewan Masyayikh Pondok Pesantren Miftahul Huda.",
+      "Sebanyak 64 santri putra dan putri menuntaskan ujian akhir madrasah diniyah serta prosesi khataman kitab kuning di hadapan Dewan Masyayikh Pondok Pesantren Miftahul Huda.",
     konten: `
-Alhamdulillah, suasana haru dan khidmat menyelimuti Aula Utama Pondok Pesantren Miftahul Huda Cerme, Pace, Nganjuk dalam perhelatan akbar Haflah Akhirus Sanah dan Wisuda Tahfidzul Qur’an 30 Juz Angkatan Ke-18.
+Alhamdulillah, suasana haru dan khidmat menyelimuti Aula Utama Pondok Pesantren Miftahul Huda Cerme, Pace, Nganjuk dalam perhelatan akbar Haflah Akhirus Sanah dan Wisuda Santri Madin, TPQ, serta Khataman Kitab Kuning Angkatan Ke-18.
 
-Sebanyak 64 santriwan dan santriwati dinyatakan lulus pengujian hafalan Al-Qur'an secara bil ghaib (hafalan luar kepala) dan mengantongi sertifikat sanad qira'ah muttashil yang tersambung kepada para masyayikh.
+Sebanyak 64 santriwan dan santriwati dinyatakan lulus pengujian akhir kurikulum Madrasah Diniyah Sabilil Muttaqin, khatmil Qur'an bin nadzor, dan pembacaan kitab kuning di hadapan Dewan Masyayikh dan para asatidz.
 
 Dalam tausiyahnya, Pengasuh Pondok Pesantren Miftahul Huda, Abah KH. Maftuh Hidayatullah menyampaikan pesan mendalam:
-"Menghafal Al-Qur'an adalah gerbang awal untuk memelihara adab dan akhlak. Mahkota kemuliaan bagi para penghafal Al-Qur'an adalah ketika perilakunya mencerminkan kandungan Al-Qur'an itu sendiri di tengah-tengah masyarakat."
+"Menuntut ilmu agama adalah gerbang awal untuk memelihara adab dan akhlak. Mahkota kemuliaan bagi para santri adalah ketika ilmu yang dipelajari tercermin dalam akhlakul karimah dan kemanfaatan di tengah-tengah masyarakat."
 
 Acara ini dihadiri oleh jajaran Pengurus Cabang Nahdlatul Ulama (PCNU) Nganjuk, pejabat Kementerian Agama, para habaib, serta ribuan wali santri yang datang dari berbagai penjuru Jawa Timur dan luar pulau.
     `,
     thumbnail_url: "/images/haflah-ppmh.jpg",
-    kategori: "Wisuda & Tahfidz",
-    penulis: "Biro Tahfidz PPMH",
+    kategori: "Haflah & Wisuda",
+    penulis: "Redaksi PPMH",
     published_at: "24 Oktober 2026",
     read_time: "4 Menit Baca",
   },
@@ -136,7 +136,7 @@ Daurah ini diikuti oleh ratusan santri tingkat Ulya, asatidz muda, serta peserta
     judul: "Penerimaan Santri Baru (PSB) Gelombang 1 Dibuka: Panduan & Jadwal",
     slug: "psb-gelombang-1-dibuka-panduan-jadwal",
     ringkasan:
-      "Pendaftaran daring jenjang Madrasah Diniyah Salafiyah dan Tahfidzul Qur'an resmi dibuka beserta kemudahan fasilitas pendaftaran mandiri.",
+      "Pendaftaran daring unit Pondok Pesantren Salafiyah, Madin & TPQ, serta RA Plus Miftahul Huda resmi dibuka beserta kemudahan fasilitas pendaftaran mandiri.",
     konten: `
 Panitia Penerimaan Santri Baru (PSB) Pondok Pesantren Miftahul Huda Nganjuk resmi mengumumkan pembukaan pendaftaran Tahun Ajaran 2025/2026 Gelombang 1.
 

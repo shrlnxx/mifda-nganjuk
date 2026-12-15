@@ -39,7 +39,7 @@ export default function GaleriPage() {
                 <span>Dokumentasi Visual & Kegiatan</span>
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0f172a] tracking-tight">
-                Galeri Kampus & Keseharian Santri
+                Galeri Santri & Asatidz
               </h1>
               <p className="text-base text-slate-600 leading-relaxed">
                 Menyaksikan langsung suasana asri pesantren di lereng Gunung Wilis, ketekunan thalabul ilmi para santri, sarana gedung, dan kebersamaan dengan para masyayikh.

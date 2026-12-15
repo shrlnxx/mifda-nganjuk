@@ -27,7 +27,7 @@ export default function HomePage() {
           <div className="lg:col-span-7 flex flex-col items-start gap-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container text-primary text-xs font-bold tracking-wide ring-1 ring-primary/20">
               <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse" />
-              <span>Pesantren Salafiyah, Tahfidz & Modern • Est. 1858</span>
+              <span>Pesantren Salafiyah &amp; Pendidikan Terpadu • Est. 1858</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl text-[#0f172a] font-extrabold tracking-tight leading-[1.2]">
@@ -38,7 +38,7 @@ export default function HomePage() {
             </h1>
 
             <p className="text-base lg:text-lg text-slate-600 max-w-2xl leading-relaxed">
-              Lembaga pendidikan Islam di lereng Gunung Wilis Nganjuk yang memadukan kemurnian sanad kitab turats klasik, tahfidzul qur’an, dan kecakapan kurikulum modern untuk mencetak santri muttaqien berwawasan luas.
+              Lembaga pendidikan Islam di lereng Gunung Wilis Nganjuk yang memadukan kemurnian sanad kitab turats klasik, pembinaan akhlakul karimah, dan kecakapan kurikulum modern untuk mencetak santri muttaqien berwawasan luas.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-1 w-full sm:w-auto">
@@ -180,8 +180,8 @@ export default function HomePage() {
               <div className="flex items-start gap-3 bg-surface-container-lowest p-3.5 rounded-xl border border-surface-container shadow-xs">
                 <FontAwesomeIcon icon={faCircleCheck} className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                 <div className="flex flex-col">
-                  <span className="text-sm font-semibold text-[#0f172a]">Tahfidz & Qiro&apos;ah</span>
-                  <span className="text-xs text-slate-500 leading-relaxed">Halaqah hifdzil Qur&apos;an dan bimbingan tajwid</span>
+                  <span className="text-sm font-semibold text-[#0f172a]">Qiro&apos;ah &amp; Tartil Qur&apos;an</span>
+                  <span className="text-xs text-slate-500 leading-relaxed">Bimbingan membaca Al-Qur&apos;an tartil, makhraj, dan tajwid</span>
                 </div>
               </div>
 
@@ -216,7 +216,7 @@ export default function HomePage() {
               Program Pendidikan Terpadu
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Pilihan jenjang bimbingan untuk mendidik putra-putri Anda dari usia dini hingga mahir kitab kuning dan tahfidz.
+              Pilihan jenjang bimbingan untuk mendidik putra-putri Anda dari usia dini hingga mahir kajian kitab kuning dan ilmu syariat.
             </p>
           </div>
 
@@ -232,7 +232,7 @@ export default function HomePage() {
                     Salafiyah Mu&apos;tabarah
                   </span>
                   <h3 className="text-lg font-bold text-[#0f172a] mt-1 group-hover:text-primary transition-colors">
-                    Pesantren Salaf & Diniyah
+                    Pondok Pesantren Salafiyah
                   </h3>
                   <p className="text-xs text-slate-600 leading-relaxed mt-2">
                     Kajian gramatika Arab (Jurumiyah, Imrithy, Alfiyah), fiqih Fathul Qarib, tasawuf, dan akhlak dengan metode sorogan dan bandongan.
@@ -240,7 +240,7 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="pt-4 mt-4 border-t border-surface-container flex items-center justify-between text-xs font-bold text-primary">
-                <span>Sorogan & Bandongan</span>
+                <span>Sorogan &amp; Bandongan</span>
                 <FontAwesomeIcon icon={faChevronRight} className="w-3 h-3" />
               </div>
             </div>
@@ -249,22 +249,22 @@ export default function HomePage() {
             <div className="bg-surface-container-low rounded-2xl p-6 border border-surface-container shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
               <div className="flex flex-col gap-4">
                 <div className="w-12 h-12 rounded-xl bg-secondary text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                  <FontAwesomeIcon icon={faStar} className="w-5 h-5" />
+                  <FontAwesomeIcon icon={faSchool} className="w-5 h-5" />
                 </div>
                 <div>
                   <span className="text-[11px] font-bold text-secondary uppercase tracking-wider block">
-                    Halaqah Qur&apos;ani
+                    Diniyah Berjenjang
                   </span>
                   <h3 className="text-lg font-bold text-[#0f172a] mt-1 group-hover:text-secondary transition-colors">
-                    Tahfidzul Qur&apos;an 30 Juz
+                    Madrasah Diniyah
                   </h3>
                   <p className="text-xs text-slate-600 leading-relaxed mt-2">
-                    Program bimbingan hafalan Al-Qur’an intensif dengan pengawasan langsung, setoran ziyadah harian, takrir, dan pembinaan sanad qira&apos;ah.
+                    Madrasah Diniyah Sabilil Muttaqin menyelenggarakan pembelajaran ilmu syariat, nahwu shorof, fiqih, dan akhlak secara klasikal berjenjang.
                   </p>
                 </div>
               </div>
               <div className="pt-4 mt-4 border-t border-surface-container flex items-center justify-between text-xs font-bold text-secondary">
-                <span>Target Mutqin</span>
+                <span>Madin Sabilil Muttaqin</span>
                 <FontAwesomeIcon icon={faChevronRight} className="w-3 h-3" />
               </div>
             </div>
@@ -273,22 +273,22 @@ export default function HomePage() {
             <div className="bg-surface-container-low rounded-2xl p-6 border border-surface-container shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
               <div className="flex flex-col gap-4">
                 <div className="w-12 h-12 rounded-xl bg-primary-fixed text-primary flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                  <FontAwesomeIcon icon={faSchool} className="w-5 h-5" />
+                  <FontAwesomeIcon icon={faStar} className="w-5 h-5" />
                 </div>
                 <div>
                   <span className="text-[11px] font-bold text-primary uppercase tracking-wider block">
-                    Kemenag Terakreditasi
+                    Pendidikan Al-Qur&apos;an
                   </span>
                   <h3 className="text-lg font-bold text-[#0f172a] mt-1 group-hover:text-primary transition-colors">
-                    Madrasah Diniyah & TPQ
+                    TPQ Sabilil Muttaqin
                   </h3>
                   <p className="text-xs text-slate-600 leading-relaxed mt-2">
-                    Madrasah Diniyah Sabilil Muttaqin & TPQ untuk penguatan dasar membaca Al-Qur&apos;an tartil dan ilmu syariat sejak usia dasar.
+                    Taman Pendidikan Al-Qur&apos;an untuk penguatan dasar membaca Al-Qur&apos;an secara tartil, tajwid, dan pembiasaan ibadah sejak usia dasar.
                   </p>
                 </div>
               </div>
               <div className="pt-4 mt-4 border-t border-surface-container flex items-center justify-between text-xs font-bold text-primary">
-                <span>TPQ & Madin Sabilil Muttaqin</span>
+                <span>Tartil &amp; Tajwid Dasar</span>
                 <FontAwesomeIcon icon={faChevronRight} className="w-3 h-3" />
               </div>
             </div>
@@ -310,7 +310,7 @@ export default function HomePage() {
                     RA Plus Miftahul Huda
                   </h3>
                   <p className="text-xs text-slate-600 leading-relaxed mt-2">
-                    Raudhatul Athfal (TK Islam) berbasis adab Qur&apos;ani, tahfidz Juz &apos;Amma cilik, dan stimulasi fitrah bermain anak.
+                    Raudhatul Athfal (TK Islam) berbasis adab Qur&apos;ani, pengenalan iqra&apos; tilawati &amp; doa harian, serta stimulasi fitrah bermain anak.
                   </p>
                 </div>
               </div>

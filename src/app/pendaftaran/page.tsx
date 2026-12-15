@@ -39,11 +39,11 @@ const FAQ_ITEMS = [
   },
   {
     q: "Bagaimana tahapan tes seleksi dan tes baca Al-Qur'an?",
-    a: "Tes seleksi meliputi membaca Al-Qur'an (makharijul huruf & tajwid), hafalan surat pendek, tes pengetahuan dasar agama, serta wawancara komitmen santri dan wali santri. Bagi calon santri dari luar provinsi Jawa Timur, tes dapat difasilitasi daring melalui video call.",
+    a: "Tes seleksi meliputi membaca Al-Qur'an (makharijul huruf & tajwid), tes pengetahuan dasar agama, serta wawancara komitmen santri dan wali santri. Bagi calon santri dari luar provinsi Jawa Timur, tes dapat difasilitasi daring melalui video call.",
   },
   {
     q: "Apakah santri diperkenankan membawa gadget / telepon genggam?",
-    a: "Demi menjaga kekhusyukan belajar kitab turats, menghafal Al-Qur'an, dan pembiasaan adab luhur, santri dilarang membawa smartphone pribadi. Komunikasi orang tua terjadwal melalui nomor sambungan asrama dan asatidz pembina.",
+    a: "Demi menjaga kekhusyukan belajar kitab turats, pendalaman ilmu agama, dan pembiasaan adab luhur, santri dilarang membawa smartphone pribadi. Komunikasi orang tua terjadwal melalui nomor sambungan asrama dan asatidz pembina.",
   },
   {
     q: "Bagaimana cara konfirmasi setelah mengisi formulir online ini?",
@@ -99,13 +99,13 @@ export default function PendaftaranPage() {
           <div className="relative h-44 rounded-2xl overflow-hidden shadow-xs border border-surface-container group">
             <Image
               src="/images/santri-ngaji.png"
-              alt="Halaqah Tahfidz & Pengajian Kitab"
+              alt="Kajian Kitab Kuning & Pengajian Santri"
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/25 to-transparent flex items-end p-4">
               <span className="text-white text-xs sm:text-sm font-bold">
-                Program Halaqah & Tahfidz
+                Kajian Kitab Kuning &amp; Diniyah
               </span>
             </div>
           </div>

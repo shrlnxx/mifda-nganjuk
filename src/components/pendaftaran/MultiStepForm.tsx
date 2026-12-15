@@ -661,9 +661,6 @@ export default function MultiStepForm() {
                   <option value="mts">
                     Madrasah Diniyah Salafiyah (Pengajian Kitab Kuning)
                   </option>
-                  <option value="tahfidz">
-                    Tahfidzul Qur&apos;an Intensif 30 Juz Bersanad
-                  </option>
                   <option value="madin">
                     Madin &amp; TPQ (Madrasah Diniyah Sore / Non-Asrama)
                   </option>
