@@ -115,7 +115,7 @@ const KELAS_JENJANG = [
 const FASILITAS_RA = [
   {
     title: "Ruang Kelas Ceria & Sejuk",
-    desc: "Ruang belajar berpendingin udara (AC), pencahayaan alami optimal, dan furnitur ergonomis ramah anak.",
+    desc: "Ruang belajar yang bersih dan nyaman, pencahayaan alami optimal, serta furnitur ergonomis ramah anak.",
   },
   {
     title: "Playground Outdoor Asri",
@@ -199,7 +199,7 @@ export default function RaPage() {
             </div>
 
             {/* Quick Badges */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-2 w-full">
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-2 w-full max-w-xl">
               <div className="flex flex-col bg-white p-3 rounded-xl border border-slate-200/80 shadow-2xs">
                 <span className="text-lg font-extrabold text-primary">4 – 6 Th</span>
                 <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mt-0.5">
@@ -210,12 +210,6 @@ export default function RaPage() {
                 <span className="text-lg font-extrabold text-secondary">Talaqqi</span>
                 <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mt-0.5">
                   Metode Qur&apos;ani
-                </span>
-              </div>
-              <div className="flex flex-col bg-white p-3 rounded-xl border border-slate-200/80 shadow-2xs">
-                <span className="text-lg font-extrabold text-amber-600">Ber-AC</span>
-                <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mt-0.5">
-                  Kelas Nyaman
                 </span>
               </div>
               <div className="flex flex-col bg-white p-3 rounded-xl border border-slate-200/80 shadow-2xs">
