@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { useRouter } from "next/navigation";
+import React, { useState, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -13,17 +13,24 @@ import {
   faCircleExclamation,
   faEye,
   faEyeSlash,
-  faGraduationCap,
 } from "@fortawesome/free-solid-svg-icons";
-import { createClient } from "@/lib/supabase/client";
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const getSafeRedirect = () => {
+    const next = searchParams.get("next") || "/admin";
+    if (next.startsWith("/admin") && !next.startsWith("//")) {
+      return next;
+    }
+    return "/admin";
+  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,56 +38,27 @@ export default function LoginPage() {
     setError("");
 
     try {
-      const supabase = createClient();
-      if (supabase) {
-        const { error: signInError } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
 
-        if (signInError) {
-          // If auth fails on Supabase, check if it's admin demo credentials
-          if (
-            email.toLowerCase() === "admin@miftahulhuda.sch.id" &&
-            password === "admin123"
-          ) {
-            localStorage.setItem("mifda_admin_auth", "true");
-            router.push("/admin");
-            return;
-          }
-          throw signInError;
-        }
+      const data = await res.json().catch(() => ({}));
 
-        localStorage.setItem("mifda_admin_auth", "true");
-        router.push("/admin");
+      if (!res.ok) {
+        setError(data?.message || "Email atau kata sandi salah.");
         return;
-      } else {
-        // Fallback demo auth when Supabase is not connected
-        if (
-          (email.toLowerCase() === "admin@miftahulhuda.sch.id" || email === "admin@mifda.com") &&
-          password === "admin123"
-        ) {
-          localStorage.setItem("mifda_admin_auth", "true");
-          router.push("/admin");
-          return;
-        } else {
-          setError(
-            "Kredensial tidak valid. Gunakan akun demo admin@miftahulhuda.sch.id / admin123 atau hubungi administrator."
-          );
-        }
       }
-    } catch (err: any) {
-      setError(err?.message || "Gagal masuk ke sistem admin.");
+
+      const target = getSafeRedirect();
+      router.replace(target);
+      router.refresh();
+    } catch {
+      setError("Gagal terhubung ke server. Silakan coba lagi.");
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleDemoLogin = () => {
-    setEmail("admin@miftahulhuda.sch.id");
-    setPassword("admin123");
-    localStorage.setItem("mifda_admin_auth", "true");
-    router.push("/admin");
   };
 
   return (
@@ -122,7 +100,10 @@ export default function LoginPage() {
           </div>
 
           {error && (
-            <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5">
+            <div
+              role="alert"
+              className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5"
+            >
               <FontAwesomeIcon icon={faCircleExclamation} className="w-3.5 h-3.5 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
@@ -140,10 +121,11 @@ export default function LoginPage() {
                 <input
                   id="email"
                   type="email"
+                  autoComplete="username"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@miftahulhuda.sch.id"
+                  placeholder="Masukkan email admin"
                   className="w-full pl-10 pr-4 py-3 rounded-xl bg-surface border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary"
                 />
                 <FontAwesomeIcon icon={faEnvelope} className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-4" />
@@ -161,6 +143,7 @@ export default function LoginPage() {
                 <input
                   id="password"
                   type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -201,19 +184,9 @@ export default function LoginPage() {
             </div>
           </form>
 
-          {/* Demo Login Button */}
-          <div className="pt-2 border-t border-surface-container flex flex-col gap-2 text-center">
-            <span className="text-[11px] text-slate-400 font-medium">
-              Akses Cepat Pengujian:
-            </span>
-            <button
-              type="button"
-              onClick={handleDemoLogin}
-              className="w-full py-2 px-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary font-semibold text-xs transition-colors flex items-center justify-center gap-1.5"
-            >
-              <span>Masuk Sebagai Admin (One-Click Demo)</span>
-            </button>
-          </div>
+          <p className="text-[11px] text-slate-400 text-center pt-2 border-t border-surface-container">
+            Hanya untuk pengelola resmi Pondok Pesantren Miftahul Huda.
+          </p>
         </div>
 
         <div className="text-center">
@@ -229,3 +202,16 @@ export default function LoginPage() {
   );
 }
 
+export default function LoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen w-full flex items-center justify-center bg-surface text-xs text-slate-500">
+          Memuat halaman login...
+        </div>
+      }
+    >
+      <LoginForm />
+    </Suspense>
+  );
+}

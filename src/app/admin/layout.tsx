@@ -29,13 +29,15 @@ export default function AdminLayout({
   const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     try {
+      await fetch("/api/auth/logout", { method: "POST" });
       localStorage.removeItem("mifda_admin_auth");
     } catch {
       // ignore
     }
-    router.push("/login");
+    router.replace("/login");
+    router.refresh();
   };
 
   const navItems = [
