@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -15,12 +15,41 @@ interface TopBannerAlertProps {
   linkLabel?: string;
 }
 
+const BANNER_STORAGE_KEY = "mifda_top_banner";
+
 export default function TopBannerAlert({
   message = "Pendaftaran Santri Baru (PSB) TA 2025/2026 Gelombang 1 Telah Dibuka",
   linkHref = "/pendaftaran",
   linkLabel = "Info Persyaratan & Daftar",
 }: TopBannerAlertProps) {
   const [isVisible, setIsVisible] = useState(true);
+  const [bannerText, setBannerText] = useState(message);
+
+  useEffect(() => {
+    const loadBanner = () => {
+      try {
+        const raw = localStorage.getItem(BANNER_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw) as { text?: string; active?: boolean };
+        if (typeof parsed.text === "string" && parsed.text.trim()) {
+          setBannerText(parsed.text);
+        }
+        if (typeof parsed.active === "boolean") {
+          setIsVisible(parsed.active);
+        }
+      } catch {
+        // ignore
+      }
+    };
+
+    loadBanner();
+    window.addEventListener("mifda_banner_updated", loadBanner);
+    window.addEventListener("storage", loadBanner);
+    return () => {
+      window.removeEventListener("mifda_banner_updated", loadBanner);
+      window.removeEventListener("storage", loadBanner);
+    };
+  }, []);
 
   if (!isVisible) return null;
 
@@ -35,10 +64,10 @@ export default function TopBannerAlert({
           className="flex items-center gap-2 font-medium min-w-0 hover:text-secondary-fixed transition-colors text-[11px] sm:text-xs"
         >
           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-secondary text-secondary-fixed shrink-0">
-            <FontAwesomeIcon icon={faBullhorn} className="w-2.5 h-2.5 animate-pulse" />
+            <FontAwesomeIcon icon={faBullhorn} className="w-2.5 h-2.5" />
           </span>
           <span className="tracking-tight sm:tracking-wide truncate">
-            {message}
+            {bannerText}
           </span>
         </Link>
 

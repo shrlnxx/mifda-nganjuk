@@ -40,6 +40,7 @@ function LoginForm() {
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
+        credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
@@ -52,8 +53,8 @@ function LoginForm() {
       }
 
       const target = getSafeRedirect();
-      router.replace(target);
-      router.refresh();
+      // Full navigation agar cookie HttpOnly langsung dikirim & bebas cache redirect App Router
+      window.location.assign(target);
     } catch {
       setError("Gagal terhubung ke server. Silakan coba lagi.");
     } finally {

@@ -520,16 +520,19 @@ export default function PendaftarPage() {
         </div>
 
         {/* Filter Controls Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-1 border-t border-slate-100">
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-3 border-t border-slate-200">
           {/* Search Input */}
           <div className="sm:col-span-6 relative">
-            <FontAwesomeIcon icon={faMagnifyingGlass} className="w-3 h-3 text-slate-400 absolute left-3 top-3" />
+            <FontAwesomeIcon
+              icon={faMagnifyingGlass}
+              className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"
+            />
             <input
               type="text"
               placeholder="Cari nama santri, no resi, atau NIK..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-primary focus:bg-white transition"
+              className="w-full h-10 pl-9 pr-3.5 rounded-lg bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition"
             />
           </div>
 
@@ -538,7 +541,7 @@ export default function PendaftarPage() {
             <select
               value={filterJenjang}
               onChange={(e) => setFilterJenjang(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
+              className="w-full h-10 px-3 rounded-lg bg-white border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary cursor-pointer"
             >
               <option value="all">Semua Program Jenjang</option>
               <option value="pondok">Pondok Pesantren (Salafiyah)</option>
@@ -554,7 +557,7 @@ export default function PendaftarPage() {
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+              className="w-full h-10 px-3 rounded-lg bg-white border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary cursor-pointer"
             >
               <option value="all">Semua Status</option>
               <option value="pending">Menunggu Verifikasi</option>
@@ -567,76 +570,58 @@ export default function PendaftarPage() {
       </div>
 
       {/* 2. Pendaftar Data Table */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden">
+      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-600 uppercase tracking-wider font-bold text-[10px] border-b border-slate-200">
+          <table className="w-full min-w-[820px] lg:table-fixed text-left text-sm">
+            <thead className="bg-slate-50 text-slate-600 font-semibold text-xs border-b border-slate-200">
               <tr>
-                <th className="px-4 py-3">No. Resi</th>
-                <th className="px-4 py-3">Nama Santri & NIK</th>
-                <th className="px-4 py-3">Jenjang</th>
-                <th className="px-4 py-3">Wali & Kontak</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3 text-center">Berkas</th>
-                <th className="px-4 py-3 text-right">Aksi</th>
+                <th className="px-4 py-3.5 w-[124px]">No. Resi</th>
+                <th className="px-4 py-3.5 w-[23%]">Nama Santri</th>
+                <th className="px-4 py-3.5 w-[21%]">Jenjang</th>
+                <th className="px-4 py-3.5 w-[18%]">Wali</th>
+                <th className="px-3 py-3.5 w-[164px]">Status</th>
+                <th className="px-4 py-3.5 w-[156px] text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 font-medium">
+            <tbody className="divide-y divide-slate-200">
               {filteredData.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-10 text-center text-slate-400">
+                  <td colSpan={6} className="px-4 py-10 text-center text-slate-500">
                     Tidak ditemukan data pendaftar dengan kriteria pencarian ini.
                   </td>
                 </tr>
               ) : (
                 filteredData.map((row) => (
-                  <tr key={row.id} className="hover:bg-slate-50/80 transition-colors">
+                  <tr key={row.id} className="hover:bg-slate-50 transition-colors">
                     {/* Resi */}
-                    <td className="px-4 py-3 font-mono font-bold text-primary whitespace-nowrap">
+                    <td className="px-4 py-3.5 font-mono text-xs font-semibold text-slate-700 whitespace-nowrap">
                       {row.nomor_resi}
                     </td>
 
-                    {/* Nama & NIK */}
-                    <td className="px-4 py-3">
-                      <div className="flex flex-col">
-                        <span className="font-bold text-slate-900 text-xs">
+                    {/* Nama Santri (tanpa NIK di tabel depan) */}
+                    <td className="px-4 py-3.5">
+                      <div className="flex flex-col min-w-0">
+                        <span className="font-semibold text-slate-900 leading-snug">
                           {row.nama_lengkap}
                         </span>
-                        <span className="text-[10px] text-slate-400 font-mono mt-0.5">
-                          NIK: {row.nik} • {row.jenis_kelamin === "L" ? "L" : "P"}
+                        <span className="text-xs text-slate-500 mt-0.5">
+                          {row.jenis_kelamin === "L" ? "Laki-laki" : "Perempuan"}
                         </span>
                       </div>
                     </td>
 
                     {/* Jenjang */}
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      <span className="inline-flex px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold text-[10px]">
-                        {row.jenjangLabel}
-                      </span>
+                    <td className="px-4 py-3.5 text-slate-700 leading-snug">
+                      {row.jenjangLabel}
                     </td>
 
-                    {/* Wali & WhatsApp */}
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      <div className="flex flex-col">
-                        <span className="font-semibold text-slate-800 text-xs">
-                          {row.nama_wali}
-                        </span>
-                        <a
-                          href={`https://wa.me/62${row.wa_wali.replace(/^0/, "")}?text=${encodeURIComponent(
-                            `Assalamu'alaikum Bpk/Ibu ${row.nama_wali}, Panitia PSB Miftahul Huda Nganjuk mengonfirmasi pendaftaran ananda ${row.nama_lengkap} (Resi: ${row.nomor_resi}).`
-                          )}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-mono text-[10px] text-emerald-600 font-bold hover:underline inline-flex items-center gap-1 mt-0.5"
-                        >
-                          <FontAwesomeIcon icon={faWhatsapp} className="w-2.5 h-2.5" />
-                          <span>{row.wa_wali}</span>
-                        </a>
-                      </div>
+                    {/* Wali */}
+                    <td className="px-4 py-3.5 text-slate-700 leading-snug">
+                      {row.nama_wali}
                     </td>
 
                     {/* Status Dropdown */}
-                    <td className="px-4 py-3 whitespace-nowrap">
+                    <td className="px-3 py-3.5">
                       <select
                         value={row.status}
                         onChange={(e) =>
@@ -645,14 +630,15 @@ export default function PendaftarPage() {
                             e.target.value as PendaftarItem["status"]
                           )
                         }
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full border cursor-pointer focus:outline-none ${
+                        aria-label={`Status pendaftaran ${row.nama_lengkap}`}
+                        className={`w-full text-xs font-semibold px-2.5 py-1.5 rounded-lg border cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/20 ${
                           row.status === "diterima"
-                            ? "bg-emerald-50 text-emerald-700 border-emerald-300"
+                            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                             : row.status === "menunggu_pembayaran"
-                            ? "bg-blue-50 text-blue-700 border-blue-300"
+                            ? "bg-blue-50 text-blue-700 border-blue-200"
                             : row.status === "ditolak"
-                            ? "bg-red-50 text-red-700 border-red-300"
-                            : "bg-amber-50 text-amber-700 border-amber-300"
+                            ? "bg-red-50 text-red-700 border-red-200"
+                            : "bg-amber-50 text-amber-800 border-amber-200"
                         }`}
                       >
                         <option value="pending">Menunggu Verifikasi</option>
@@ -662,30 +648,28 @@ export default function PendaftarPage() {
                       </select>
                     </td>
 
-                    {/* Berkas Preview Button */}
-                    <td className="px-4 py-3 text-center whitespace-nowrap">
-                      <button
-                        onClick={() => setPreviewItem(row)}
-                        className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-blue-50 text-primary hover:bg-primary hover:text-white transition-colors text-[11px] font-semibold"
-                        title="Tinjau Berkas KK & Akta"
-                      >
-                        <FontAwesomeIcon icon={faEye} className="w-3 h-3" />
-                        <span>Lihat</span>
-                      </button>
-                    </td>
-
-                    {/* Quick WhatsApp & Delete Actions */}
-                    <td className="px-4 py-3 text-right whitespace-nowrap">
-                      <div className="flex items-center justify-end gap-1.5">
+                    {/* Aksi: Detail, WhatsApp, Hapus */}
+                    <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                      <div className="inline-flex items-center justify-end gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setPreviewItem(row)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-800 hover:bg-primary hover:text-white transition-colors text-xs font-semibold"
+                          title="Lihat detail pendaftaran, NIK, dan berkas"
+                        >
+                          <FontAwesomeIcon icon={faEye} className="w-3 h-3" />
+                          <span>Detail</span>
+                        </button>
                         <a
                           href={`https://wa.me/62${row.wa_wali.replace(/^0/, "")}?text=${encodeURIComponent(
                             `Assalamu'alaikum Bpk/Ibu ${row.nama_wali}, terkait pendaftaran ananda ${row.nama_lengkap} (Resi: ${row.nomor_resi}) di Pondok Pesantren Miftahul Huda Nganjuk.`
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-all text-[11px] font-semibold"
+                          className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors text-xs font-semibold"
+                          title={`Hubungi ${row.wa_wali} via WhatsApp`}
                         >
-                          <FontAwesomeIcon icon={faWhatsapp} className="w-3 h-3" />
+                          <FontAwesomeIcon icon={faWhatsapp} className="w-3.5 h-3.5" />
                           <span>WA</span>
                         </a>
                         <button
@@ -693,8 +677,9 @@ export default function PendaftarPage() {
                           onClick={() => handleDelete(row.id, row.nama_lengkap)}
                           className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors"
                           title="Hapus Data"
+                          aria-label={`Hapus data ${row.nama_lengkap}`}
                         >
-                          <FontAwesomeIcon icon={faTrashCan} className="w-3 h-3" />
+                          <FontAwesomeIcon icon={faTrashCan} className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     </td>
@@ -706,137 +691,182 @@ export default function PendaftarPage() {
         </div>
       </div>
 
-      {/* 3. Modal Pop-up Preview Berkas */}
+      {/* 3. Modal Detail Pendaftaran & Berkas */}
       {previewItem && (
         <div
           role="dialog"
           aria-modal="true"
+          aria-labelledby="detail-pendaftar-title"
           onClick={() => setPreviewItem(null)}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 flex flex-col gap-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto"
+            className="bg-white rounded-xl max-w-2xl w-full p-6 flex flex-col gap-5 shadow-xl border border-slate-200 max-h-[90vh] overflow-y-auto"
           >
             {/* Modal Header */}
-            <div className="flex items-start justify-between pb-4 border-b border-slate-100">
+            <div className="flex items-start justify-between pb-4 border-b border-slate-200">
               <div>
-                <span className="text-[10px] font-bold text-primary uppercase tracking-wider block">
-                  Tinjau Berkas Santri
+                <span className="text-xs font-semibold text-primary block">
+                  Detail Pendaftaran Santri
                 </span>
-                <h3 className="text-lg font-bold text-slate-900 mt-0.5">
-                  {previewItem.nama_lengkap} ({previewItem.nomor_resi})
+                <h3
+                  id="detail-pendaftar-title"
+                  className="text-lg font-bold text-slate-900 mt-0.5"
+                >
+                  {previewItem.nama_lengkap}
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  {previewItem.jenjangLabel} • {previewItem.asal_sekolah}
+                <p className="text-xs text-slate-500 mt-0.5 font-mono">
+                  No. Resi: {previewItem.nomor_resi} &middot; Terdaftar {previewItem.created_at}
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => setPreviewItem(null)}
-                className="p-1.5 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600"
+                className="p-2 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-800"
                 aria-label="Tutup"
               >
                 <FontAwesomeIcon icon={faXmark} className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Document Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {/* Berkas KK */}
-              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
-                <span className="text-xs font-bold text-slate-700">Kartu Keluarga</span>
-                <div className="relative h-32 w-full rounded-xl overflow-hidden bg-slate-200">
-                  <Image
-                    src={previewItem.berkas_kk_url || "/images/gedung-madin.jpg"}
-                    alt="Berkas KK"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <span className="text-[10px] text-emerald-600 font-bold flex items-center gap-1">
-                  <FontAwesomeIcon icon={faCircleCheck} className="w-3 h-3" />
-                  <span>Terunggah Resmi</span>
+            {/* Biodata Lengkap (Termasuk NIK) */}
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+              <div>
+                <span className="text-xs text-slate-500 block">NIK Santri</span>
+                <span className="font-mono font-semibold text-slate-900">
+                  {previewItem.nik}
                 </span>
               </div>
-
-              {/* Berkas Akta */}
-              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
-                <span className="text-xs font-bold text-slate-700">Akta Kelahiran</span>
-                <div className="relative h-32 w-full rounded-xl overflow-hidden bg-slate-200">
-                  <Image
-                    src={previewItem.berkas_akta_url || "/images/gedung-madin.jpg"}
-                    alt="Berkas Akta"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <span className="text-[10px] text-emerald-600 font-bold flex items-center gap-1">
-                  <FontAwesomeIcon icon={faCircleCheck} className="w-3 h-3" />
-                  <span>Terunggah Resmi</span>
+              <div>
+                <span className="text-xs text-slate-500 block">Jenis Kelamin</span>
+                <span className="font-medium text-slate-900">
+                  {previewItem.jenis_kelamin === "L" ? "Laki-laki" : "Perempuan"}
                 </span>
               </div>
-
-              {/* Pas Foto Santri */}
-              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
-                <span className="text-xs font-bold text-slate-700">Pas Foto 3x4</span>
-                <div className="relative h-32 w-full rounded-xl overflow-hidden bg-slate-200">
-                  <Image
-                    src={previewItem.berkas_foto_url || "/images/santri-ngaji.png"}
-                    alt="Pas Foto"
-                    fill
-                    className="object-cover"
-                  />
+              {(previewItem.tempat_lahir || previewItem.tanggal_lahir) && (
+                <div>
+                  <span className="text-xs text-slate-500 block">Tempat, Tanggal Lahir</span>
+                  <span className="font-medium text-slate-900">
+                    {[previewItem.tempat_lahir, previewItem.tanggal_lahir]
+                      .filter(Boolean)
+                      .join(", ")}
+                  </span>
                 </div>
-                <span className="text-[10px] text-emerald-600 font-bold flex items-center gap-1">
-                  <FontAwesomeIcon icon={faCircleCheck} className="w-3 h-3" />
-                  <span>Foto Santri</span>
+              )}
+              <div>
+                <span className="text-xs text-slate-500 block">Jenjang Pilihan</span>
+                <span className="font-medium text-slate-900">
+                  {previewItem.jenjangLabel}
+                </span>
+              </div>
+              <div>
+                <span className="text-xs text-slate-500 block">Asal Sekolah</span>
+                <span className="font-medium text-slate-900">
+                  {previewItem.asal_sekolah}
+                </span>
+              </div>
+              <div>
+                <span className="text-xs text-slate-500 block">Nama Orang Tua / Wali</span>
+                <span className="font-medium text-slate-900">
+                  {previewItem.nama_wali}
+                </span>
+              </div>
+              <div>
+                <span className="text-xs text-slate-500 block">WhatsApp Wali</span>
+                <a
+                  href={`https://wa.me/62${previewItem.wa_wali.replace(/^0/, "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono font-semibold text-primary hover:underline"
+                >
+                  {previewItem.wa_wali}
+                </a>
+              </div>
+              <div className="sm:col-span-2 pt-2 border-t border-slate-200">
+                <span className="text-xs text-slate-500 block">Alamat Lengkap</span>
+                <span className="font-medium text-slate-900">
+                  {previewItem.alamat_lengkap}
                 </span>
               </div>
             </div>
 
-            {/* Detail Info */}
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
-              <div className="flex justify-between">
-                <span className="text-slate-500">Nama Wali:</span>
-                <span className="font-semibold text-slate-800">{previewItem.nama_wali}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500">WhatsApp Wali:</span>
-                <span className="font-mono font-bold text-primary">{previewItem.wa_wali}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500">Alamat Lengkap:</span>
-                <span className="font-semibold text-slate-800 text-right">{previewItem.alamat_lengkap}</span>
+            {/* Document Cards */}
+            <div>
+              <h4 className="text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2.5">
+                Berkas Pendaftaran
+              </h4>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                {/* Berkas KK */}
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
+                  <span className="text-xs font-semibold text-slate-800">Kartu Keluarga</span>
+                  <div className="relative h-32 w-full rounded-lg overflow-hidden bg-slate-200">
+                    <Image
+                      src={previewItem.berkas_kk_url || "/images/gedung-madin.jpg"}
+                      alt="Berkas KK"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+
+                {/* Berkas Akta */}
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
+                  <span className="text-xs font-semibold text-slate-800">Akta Kelahiran</span>
+                  <div className="relative h-32 w-full rounded-lg overflow-hidden bg-slate-200">
+                    <Image
+                      src={previewItem.berkas_akta_url || "/images/gedung-madin.jpg"}
+                      alt="Berkas Akta"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+
+                {/* Pas Foto Santri */}
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2">
+                  <span className="text-xs font-semibold text-slate-800">Pas Foto 3x4</span>
+                  <div className="relative h-32 w-full rounded-lg overflow-hidden bg-slate-200">
+                    <Image
+                      src={previewItem.berkas_foto_url || "/images/santri-ngaji.png"}
+                      alt="Pas Foto"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
 
             {/* Modal Actions */}
-            <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-100 flex-wrap">
+            <div className="flex items-center justify-between gap-3 pt-4 border-t border-slate-200 flex-wrap">
               <button
                 type="button"
                 onClick={() => handlePrintSinglePDF(previewItem)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 text-xs font-bold transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white text-slate-800 hover:bg-slate-50 border border-slate-300 text-sm font-medium transition-colors cursor-pointer"
                 title="Cetak formulir biodata santri ini sebagai PDF"
               >
                 <FontAwesomeIcon icon={faFilePdf} className="w-3.5 h-3.5 text-red-600" />
-                <span>Cetak Biodata Santri (PDF)</span>
+                <span>Cetak Biodata (PDF)</span>
               </button>
 
               <div className="flex items-center gap-2.5">
                 <button
+                  type="button"
                   onClick={() => setPreviewItem(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50 transition-colors"
+                  className="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 transition-colors"
                 >
-                  Tutup Pratinjau
+                  Tutup
                 </button>
                 <button
+                  type="button"
                   onClick={() => {
                     handleStatusChange(previewItem.id, "diterima");
                     setPreviewItem(null);
                   }}
-                  className="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition-colors shadow-xs"
+                  className="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700 transition-colors"
                 >
-                  Terima Pendaftar Ini
+                  Terima Pendaftar
                 </button>
               </div>
             </div>

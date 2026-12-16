@@ -27,7 +27,7 @@ function fromBase64Url(input: string): Uint8Array | null {
 }
 
 function getSecret(): string | null {
-  const secret = process.env.ADMIN_SESSION_SECRET;
+  const secret = process.env.ADMIN_SESSION_SECRET?.trim();
   if (!secret || secret.length < 32) return null;
   return secret;
 }

@@ -16,6 +16,16 @@ function getClientIp(req: Request): string {
   return req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
 }
 
+function isSecureRequest(req: Request): boolean {
+  const proto = req.headers.get("x-forwarded-proto");
+  if (proto) return proto.split(",")[0].trim() === "https";
+  try {
+    return new URL(req.url).protocol === "https:";
+  } catch {
+    return process.env.NODE_ENV === "production";
+  }
+}
+
 export async function POST(req: Request) {
   if (!isAuthConfigured()) {
     return NextResponse.json(
@@ -49,9 +59,11 @@ export async function POST(req: Request) {
   }
 
   // Keduanya selalu dievaluasi agar waktu respons tidak membedakan email salah vs sandi salah.
+  const expectedEmail = process.env.ADMIN_EMAIL!.trim().toLowerCase();
+  const expectedPassword = process.env.ADMIN_PASSWORD!.replace(/\r$/, "");
   const [emailOk, passwordOk] = await Promise.all([
-    safeEqual(email, process.env.ADMIN_EMAIL!.trim().toLowerCase()),
-    safeEqual(password, process.env.ADMIN_PASSWORD!),
+    safeEqual(email, expectedEmail),
+    safeEqual(password, expectedPassword),
   ]);
 
   if (!emailOk || !passwordOk) {
@@ -69,7 +81,7 @@ export async function POST(req: Request) {
   const res = NextResponse.json({ ok: true });
   res.cookies.set(SESSION_COOKIE, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: isSecureRequest(req),
     sameSite: "lax",
     path: "/",
     maxAge: SESSION_MAX_AGE,
