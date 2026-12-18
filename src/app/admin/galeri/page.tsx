@@ -143,13 +143,13 @@ export default function AdminGaleriPage() {
       updatedList = items.map((it) =>
         it.id === editingItem.id
           ? {
-              ...it,
-              title: formTitle.trim(),
-              category: formCategory,
-              categoryLabel,
-              imageSrc: formImageSrc,
-              caption: formCaption.trim(),
-            }
+            ...it,
+            title: formTitle.trim(),
+            category: formCategory,
+            categoryLabel,
+            imageSrc: formImageSrc,
+            caption: formCaption.trim(),
+          }
           : it
       );
       showNotification("Foto berhasil diperbarui!");
@@ -294,11 +294,10 @@ export default function AdminGaleriPage() {
               <button
                 type="button"
                 onClick={() => setViewMode("grid")}
-                className={`p-1.5 rounded-md text-xs transition-colors ${
-                  viewMode === "grid"
+                className={`p-1.5 rounded-md text-xs transition-colors ${viewMode === "grid"
                     ? "bg-white text-primary shadow-xs font-bold"
                     : "text-slate-500 hover:text-slate-800"
-                }`}
+                  }`}
                 title="Tampilan Grid Foto"
               >
                 <FontAwesomeIcon icon={faTableCells} className="w-3 h-3" />
@@ -306,11 +305,10 @@ export default function AdminGaleriPage() {
               <button
                 type="button"
                 onClick={() => setViewMode("table")}
-                className={`p-1.5 rounded-md text-xs transition-colors ${
-                  viewMode === "table"
+                className={`p-1.5 rounded-md text-xs transition-colors ${viewMode === "table"
                     ? "bg-white text-primary shadow-xs font-bold"
                     : "text-slate-500 hover:text-slate-800"
-                }`}
+                  }`}
                 title="Tampilan Tabel"
               >
                 <FontAwesomeIcon icon={faList} className="w-3 h-3" />
@@ -364,7 +362,11 @@ export default function AdminGaleriPage() {
                   src={item.imageSrc}
                   alt={item.title}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  className={`${
+                    item.category === "pengasuh"
+                      ? "object-contain object-bottom pt-2"
+                      : "object-cover"
+                  } group-hover:scale-105 transition-transform duration-300`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-70" />
 
@@ -596,11 +598,10 @@ export default function AdminGaleriPage() {
                   <button
                     type="button"
                     onClick={() => setUploadMode("file")}
-                    className={`py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition-all ${
-                      uploadMode === "file"
+                    className={`py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition-all ${uploadMode === "file"
                         ? "bg-white text-primary shadow-xs font-bold"
                         : "text-slate-600 hover:text-slate-900"
-                    }`}
+                      }`}
                   >
                     <FontAwesomeIcon icon={faUpload} className="w-3 h-3" />
                     <span>Upload</span>
@@ -608,11 +609,10 @@ export default function AdminGaleriPage() {
                   <button
                     type="button"
                     onClick={() => setUploadMode("url")}
-                    className={`py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition-all ${
-                      uploadMode === "url"
+                    className={`py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition-all ${uploadMode === "url"
                         ? "bg-white text-primary shadow-xs font-bold"
                         : "text-slate-600 hover:text-slate-900"
-                    }`}
+                      }`}
                   >
                     <FontAwesomeIcon icon={faLink} className="w-3 h-3" />
                     <span>Link URL</span>
@@ -620,11 +620,10 @@ export default function AdminGaleriPage() {
                   <button
                     type="button"
                     onClick={() => setUploadMode("preset")}
-                    className={`py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition-all ${
-                      uploadMode === "preset"
+                    className={`py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition-all ${uploadMode === "preset"
                         ? "bg-white text-primary shadow-xs font-bold"
                         : "text-slate-600 hover:text-slate-900"
-                    }`}
+                      }`}
                   >
                     <FontAwesomeIcon icon={faImages} className="w-3 h-3" />
                     <span>Preset</span>
@@ -674,11 +673,10 @@ export default function AdminGaleriPage() {
                         type="button"
                         key={preset.url}
                         onClick={() => setFormImageSrc(preset.url)}
-                        className={`p-1.5 rounded-lg border text-left flex items-center gap-1.5 transition-all ${
-                          formImageSrc === preset.url
+                        className={`p-1.5 rounded-lg border text-left flex items-center gap-1.5 transition-all ${formImageSrc === preset.url
                             ? "border-primary bg-primary/10 text-primary font-bold"
                             : "border-slate-200 text-slate-700 hover:bg-slate-50"
-                        }`}
+                          }`}
                       >
                         <span className="text-[10px] truncate">{preset.label}</span>
                       </button>

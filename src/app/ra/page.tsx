@@ -169,7 +169,7 @@ export default function RaPage() {
             </h1>
 
             <p className="text-base lg:text-lg text-slate-600 max-w-2xl leading-relaxed">
-              Lembaga pendidikan prasekolah Islam di bawah naungan Yayasan Pondok Pesantren Miftahul Huda Cerme, Pace, Nganjuk. Memadukan kurikulum Merdeka PAUD Kemenag dengan penanaman adab Qur&apos;ani, pengenalan iqra&apos; tilawati, dan metode belajar bermain yang menyenangkan (*fun play-based learning*).
+              Lembaga pendidikan prasekolah Islam di bawah naungan Yayasan Pondok Pesantren Miftahul Huda Cerme, Pace, Nganjuk. Memadukan kurikulum Merdeka PAUD Kemenag dengan penanaman adab Qur&apos;ani, pengenalan iqra&apos; tilawati, dan metode belajar bermain yang menyenangkan.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 w-full sm:w-auto">
@@ -312,7 +312,7 @@ export default function RaPage() {
               </div>
               <h3 className="text-base font-bold text-slate-900">Belajar Seru &amp; Ramah Anak</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Pembelajaran aktif berbasis sentra (*Center-Based Learning*) yang memerdekakan imajinasi anak tanpa paksaan calistung berlebih.
+                Pembelajaran aktif berbasis sentra (Center-Based Learning) yang memerdekakan imajinasi anak tanpa paksaan calistung berlebih.
               </p>
             </div>
 

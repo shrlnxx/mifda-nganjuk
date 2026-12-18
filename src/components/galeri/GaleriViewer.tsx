@@ -190,7 +190,11 @@ export default function GaleriViewer() {
                   src={item.imageSrc}
                   alt={item.title}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className={`${
+                    item.category === "pengasuh"
+                      ? "object-contain object-bottom pt-3"
+                      : "object-cover"
+                  } group-hover:scale-105 transition-transform duration-500`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/25 to-transparent opacity-70 group-hover:opacity-90 transition-opacity" />
 
